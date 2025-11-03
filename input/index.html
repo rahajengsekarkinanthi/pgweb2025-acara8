@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h2>Form Input</h2>
+
+    <form action="/ACARA08-A/input/input.php" onsubmit="return validateForm(event)" method="post">
+        <label for="kecamatan">Kecamatan:</label><br>
+        <input type="text" id="kecamatan" name="kecamatan"><br>
+        <label for="longitude">Longitude:</label><br>
+        <input type="text" id="longitude" name="longitude"><br>
+        <label for="latitude">Latitude:</label><br>
+        <input type="text" id="latitude" name="latitude"><br>
+        <label for="luas">Luas:</label><br>
+        <input type="text" id="luas" name="luas"><br>
+        <label for="jumlah_penduduk">Jumlah Penduduk:</label><br>
+        <input type="text" id="jumlah_penduduk" name="jumlah_penduduk"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+
+    <p id="informasi"></p>
+
+    <script>
+        function validateForm(event) {
+            let longitude = document.getElementById("longitude").value;
+            let latitude = document.getElementById("latitude").value;
+            let luas = document.getElementById("luas").value;
+            let text = "";
+
+            // validasi angka (boleh negatif)
+            if (isNaN(longitude) || longitude === "") {
+                text = "Data longitude harus berupa angka";
+            } else if (isNaN(latitude) || latitude === "") {
+                text = "Data latitude harus berupa angka";
+            } else if (isNaN(luas) || luas <= 0) {
+                text = "Data luas harus angka dan lebih dari 0";
+            }
+
+            if (text !== "") {
+                document.getElementById("informasi").innerHTML = text;
+                event.preventDefault(); // hentikan submit form
+                return false;
+            }
+        }
+    </script>
+</body>
+
+</html>
